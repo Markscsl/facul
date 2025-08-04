@@ -1,0 +1,30 @@
+import sqlite3 as connector
+
+
+try:
+    # Abertura de conexão e aquisição de cursor
+    conexao = connector.connect('meu_banco.db')
+    cursor = conexao.cursor()
+    
+    # Execução de um comando: SELECT... CREATE ...
+    comando = '''CREATE TABLE Pessoa(
+                    cpf INTEGER NOT NULL,
+                    nome TEXT NOT NULL,
+                    nascimento DATE NOT NULL, 
+                    oculos TEXT NOT NULL,
+                    PRIMARY KEY(cpf)
+                    );'''
+    
+    cursor.execute(comando)
+    
+    # Efetivação do comando
+    conexao.commit()
+
+except connector.DatabaseError as erro:
+    print("Erro de banco de dados", erro)
+    
+finally:
+    # Fechamento das conexões
+    if conexao:
+        cursor.close()
+        conexao.close()
